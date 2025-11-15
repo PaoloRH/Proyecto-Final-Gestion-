@@ -8,44 +8,34 @@ use App\Http\Controllers\Notas\NotasController;
 use App\Http\Controllers\WelcomeController;
 use App\Http\Controllers\ProfesorController;
 use App\Http\Controllers\EstudianteController;
-
-/*
-|--------------------------------------------------------------------------
-| Página principal
-|--------------------------------------------------------------------------
-|
-| Si el usuario está autenticado, se le redirige al panel principal (Welcome).
-| Si no, se le envía al formulario de login.
-|
-*/
+use App\Http\Controllers\ReportePdfController;
 
 Route::get('/', function () {
     if (auth()->check()) {
         $user = auth()->user();
 
-        if ($user->role === 'profesor') {
-            return redirect()->route('estudiantes.index');
-        } else {
-            return redirect()->route('estudiantes.create');
-        }
+        return $user->role === 'profesor'
+            ? redirect()->route('estudiantes.index')
+            : redirect()->route('estudiantes.create');
     }
 
     return redirect()->route('login');
 });
 
-
 /*
 |--------------------------------------------------------------------------
-| Rutas protegidas (solo para usuarios autenticados)
+| Rutas protegidas (solo autenticados)
 |--------------------------------------------------------------------------
 */
-
 Route::middleware(['auth'])->group(function () {
 
-    // Página principal post-login (usa el controlador WelcomeController)
     Route::get('/welcome', [WelcomeController::class, 'index'])->name('welcome');
 
-    // 🔹 Grupo de rutas para estudiantes
+    /*
+    |--------------------------------------------------------------------------
+    | Estudiantes
+    |--------------------------------------------------------------------------
+    */
     Route::prefix('estudiantes')->name('estudiantes.')->group(function () {
         Route::get('/', [EstudiantesController::class, 'index'])->name('index');
         Route::get('/create', [EstudiantesController::class, 'create'])->name('create');
@@ -56,35 +46,57 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/{estudiante}', [EstudiantesController::class, 'destroy'])->name('destroy');
     });
 
-    // 🔹 Notas
+    /*
+    |--------------------------------------------------------------------------
+    | Notas — simulación
+    |--------------------------------------------------------------------------
+    */
+
+    // 🔹 Listado histórico de simulaciones (últimas 10)
     Route::get('/notas/index', [NotasController::class, 'index'])->name('notas.index');
-    Route::get('/notas/simulacion', [NotasController::class, 'simulacion'])->name('notas.simulacion');
-    Route::post('/notas/simulacion', [NotasController::class, 'calcularSimulacion'])->name('notas.simulacion.calcular');
+
+    // 🔹 Simulación general (sin estudiante)
+    Route::get('/notas/simulacion', [NotasController::class, 'simulacion'])
+        ->name('notas.simulacion');
+
+    // 🔹 Procesar cálculo general
+    // 🔥 AHORA usa el mismo controlador que el cálculo individual
+    Route::post('/notas/simulacion', [NotasController::class, 'calcularSimulacion'])
+        ->name('notas.simulacion.calcular');
+
+    // 🔹 Simulación para un estudiante específico
+    Route::get('/notas/simulacion/{estudianteId}', [NotasController::class, 'mostrarSimulacion'])
+        ->name('notas.simulacion.individual');
+
+    // 🔹 Procesar cálculo individual
+    // 🔥 Sigue usando el mismo método calcularSimulacion
+    Route::post('/notas/simulacion/{estudianteId}', [NotasController::class, 'calcularSimulacion'])
+        ->name('notas.simulacion.calcular.individual');
+
+    // 🔹 Historial de simulaciones por estudiante
+    Route::get('/notas/simulaciones/{estudianteId}', [NotasController::class, 'obtenerSimulacionesPorEstudiante'])
+        ->name('notas.simulaciones.estudiante');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Reportes PDF
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/pdf/estudiantes', [ReportePdfController::class, 'estudiantes'])
+        ->name('pdf.estudiantes');
+
+    Route::get('/pdf/estudiante/{id}', [ReportePdfController::class, 'estudiante'])
+        ->name('pdf.estudiante');
 });
 
 /*
 |--------------------------------------------------------------------------
-| Rutas de autenticación (login, logout)
+| Login y logout
 |--------------------------------------------------------------------------
 */
-
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-/*
-|--------------------------------------------------------------------------
-| Carga del sistema de autenticación predeterminado
-|--------------------------------------------------------------------------
-*/
-
-// Rutas protegidas por autenticación
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::prefix('estudiantes')->name('estudiantes.')->group(function () {
-        Route::get('/', [EstudiantesController::class, 'index'])->name('index');
-        Route::get('/create', [EstudiantesController::class, 'create'])->name('create');
-    });
-});
-
-
+// Carga del sistema de autenticación predeterminado
 require __DIR__ . '/auth.php';

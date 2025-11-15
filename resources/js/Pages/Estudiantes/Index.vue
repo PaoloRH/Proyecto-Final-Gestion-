@@ -9,12 +9,17 @@ const props = defineProps({
 const logout = () => {
   router.post('/logout')
 }
+
+// Función para abrir PDF de notas del estudiante en otra pestaña
+const exportarNotasEstudiante = (estudianteId) => {
+  window.open(`/pdf/estudiante/${estudianteId}`, '_blank')
+}
 </script>
 
 <template>
   <div
     class="min-h-screen flex flex-col items-center px-6 py-10 text-white"
-    style="background: linear-gradient(-45deg, #0f172a, #1e1b4b, #3b0764, #450a0a);
+    style="background: linear-gradient(-45deg, #1f3e67, #142355, #181b70, #2b43b9ad);
            background-size: 400% 400%;
            animation: gradientShift 12s ease infinite;"
   >
@@ -26,8 +31,16 @@ const logout = () => {
         🎓 Listado de Estudiantes
       </h1>
 
+      <!-- 📄 Exportar PDF Todos los Estudiantes -->
+      <a
+        href="/pdf/estudiantes"
+        target="_blank"
+        class="bg-gradient-to-r from-green-600 to-emerald-500 hover:from-emerald-500 hover:to-green-600 text-white font-semibold px-5 py-2 rounded-xl shadow-md hover:shadow-green-400/40 transition-all duration-200 flex items-center gap-2"
+      >
+        🧾 Exportar PDF
+      </a>
+
       <div class="flex items-center gap-3">
-        <!-- Enlace a Notas -->
         <Link
           href="/notas/index"
           class="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-blue-600 hover:to-sky-500 text-white font-semibold px-5 py-2 rounded-xl shadow-md hover:shadow-blue-400/40 transition-all duration-200 flex items-center gap-2"
@@ -35,7 +48,6 @@ const logout = () => {
           📘 Ver Notas
         </Link>
 
-        <!-- Nuevo Estudiante -->
         <Link
           href="/estudiantes/create"
           class="bg-gradient-to-r from-violet-600 to-indigo-500 hover:from-indigo-500 hover:to-violet-600 text-white font-semibold px-5 py-2 rounded-xl shadow-md hover:shadow-violet-400/40 transition-all duration-200 flex items-center gap-2"
@@ -43,7 +55,6 @@ const logout = () => {
           ➕ Nuevo Estudiante
         </Link>
 
-        <!-- 🔒 Cerrar sesión -->
         <form @submit.prevent="logout" class="inline">
           <button
             type="submit"
@@ -55,7 +66,7 @@ const logout = () => {
       </div>
     </header>
 
-    <!-- Tabla -->
+    <!-- Tabla de estudiantes -->
     <main class="w-full max-w-6xl mt-8 bg-white/10 backdrop-blur-xl p-8 rounded-3xl shadow-2xl border border-white/20 animate-fadeIn">
       <table class="w-full text-sm text-left border-collapse">
         <thead class="text-yellow-300 uppercase border-b border-white/30 text-sm">
@@ -97,12 +108,20 @@ const logout = () => {
                 🗑️ Eliminar
               </Link>
 
-              <!-- 📄 Notas del estudiante -->
-              <Link
-                :href="`/notas/index?estudiante_id=${est.id}`"
+              <!-- 📄 Exportar Notas del Estudiante -->
+              <button
+                @click="exportarNotasEstudiante(est.id)"
                 class="bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-cyan-500 hover:to-sky-600 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:shadow-cyan-400/40 transition-all"
               >
-                📄 Ver Notas
+                📄 Exportar Notas
+              </button>
+
+              <!-- Botón de simulación -->
+              <Link
+                :href="`/notas/simulacion/${est.id}`"
+                class="bg-gradient-to-r from-green-600 to-emerald-500 hover:from-emerald-500 hover:to-green-600 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:shadow-green-400/40 transition-all"
+              >
+                🧑‍🏫 Simular
               </Link>
             </td>
           </tr>
@@ -118,26 +137,14 @@ const logout = () => {
 
 <style scoped>
 @keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fadeIn {

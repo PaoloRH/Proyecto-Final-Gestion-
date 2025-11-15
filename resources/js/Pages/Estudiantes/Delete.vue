@@ -15,12 +15,7 @@ const submit = () => {
 </script>
 
 <template>
-  <div
-    class="min-h-screen flex flex-col items-center justify-center px-4 py-10 text-white"
-    style="background: linear-gradient(-45deg, #0f172a, #1e1b4b, #3b0764, #450a0a);
-           background-size: 400% 400%;
-           animation: gradientShift 12s ease infinite;"
-  >
+  <div class="container text-white px-4 py-10">
     <!-- Encabezado -->
     <header
       class="flex items-center justify-between w-full max-w-4xl px-6 py-4 bg-white/10 backdrop-blur-lg border-b border-white/20 shadow-md rounded-t-2xl"
@@ -31,7 +26,9 @@ const submit = () => {
 
       <Link
         href="/estudiantes"
-        class="bg-gradient-to-r from-violet-600 to-indigo-500 hover:from-indigo-500 hover:to-violet-600 text-white font-semibold px-5 py-2 rounded-xl shadow-md hover:shadow-violet-400/40 transition-all duration-200 flex items-center gap-2"
+        class="bg-gradient-to-r from-violet-600 to-indigo-500 hover:from-indigo-500 hover:to-violet-600
+         text-white font-semibold px-5 py-2 rounded-xl shadow-md
+         hover:shadow-violet-400/40 transition-all duration-200 flex items-center gap-2"
       >
         ⬅ Volver
       </Link>
@@ -46,7 +43,6 @@ const submit = () => {
       </h2>
 
       <form @submit.prevent="submit" class="space-y-6">
-        <!-- Datos del estudiante en solo lectura -->
         <div>
           <label class="block text-white/80 text-sm font-semibold mb-1">Código</label>
           <input
@@ -97,11 +93,12 @@ const submit = () => {
           />
         </div>
 
-        <!-- Botón eliminar -->
         <div class="flex justify-center mt-8">
           <button
             type="submit"
-            class="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white font-bold py-3 px-8 rounded-xl shadow-md hover:shadow-red-400/40 transition-all duration-200 transform hover:-translate-y-1"
+            class="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600
+                   text-white font-bold py-3 px-8 rounded-xl shadow-md
+                   hover:shadow-red-400/40 transition-all duration-200 transform hover:-translate-y-1"
           >
             🗑️ Eliminar definitivamente
           </button>
@@ -112,27 +109,35 @@ const submit = () => {
 </template>
 
 <style scoped>
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+.container {
+  min-width: 100vw;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #1f3e67, #142355, #181b70, #2b43b9ad);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 @keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fadeIn {

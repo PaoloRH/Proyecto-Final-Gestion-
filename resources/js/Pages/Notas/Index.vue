@@ -1,24 +1,29 @@
 <template>
-  <div class="max-w-7xl mx-auto bg-white p-6 rounded-lg shadow-lg">
-    <!-- Botón Volver -->
-    <div class="mb-4">
-  <Link
-    :href="route('estudiantes.index')"
-    class="bg-gray-300 text-gray-800 py-2 px-4 rounded-lg shadow hover:bg-gray-400 transition"
+  <div
+    class="min-h-screen flex flex-col items-center px-6 py-10 text-white"
+    style="background: linear-gradient(-45deg, #1f3e67, #142355, #181b70, #2b43b9ad);
+           background-size: 400% 400%;
+           animation: gradientShift 12s ease infinite;"
   >
-    ← Volver
-  </Link>
-</div>
+    <!-- Botón Volver -->
+    <div class="w-full max-w-7xl mb-6 flex justify-start">
+      <Link
+        :href="route('estudiantes.index')"
+        class="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600
+               text-white py-2 px-4 rounded-lg shadow hover:shadow-red-400/40 transition"
+      >
+        ← Volver
+      </Link>
+    </div>
 
-
-    <h1 class="text-2xl font-bold mb-6 text-indigo-600 text-center">
-      Listado de Notas Simuladas
+    <h1 class="text-3xl font-bold mb-8 text-yellow-300 text-center drop-shadow-lg">
+      📋 Listado de Notas Simuladas
     </h1>
 
     <!-- Tabla de notas -->
-    <div v-if="notas.length > 0" class="overflow-x-auto">
-      <table class="min-w-full border border-gray-200 rounded-lg">
-        <thead class="bg-indigo-600 text-white">
+    <div v-if="notas.length > 0" class="overflow-x-auto w-full max-w-7xl">
+      <table class="min-w-full border border-white/20 rounded-lg bg-white/10 backdrop-blur-lg">
+        <thead class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white">
           <tr>
             <th class="py-3 px-4 text-left">#</th>
             <th class="py-3 px-4 text-left">Estudiante</th>
@@ -37,7 +42,7 @@
           <tr
             v-for="(nota, index) in notas"
             :key="index"
-            class="border-b hover:bg-gray-50 transition"
+            class="border-b border-white/20 hover:bg-white/10 transition-colors"
           >
             <td class="py-2 px-4">{{ index + 1 }}</td>
             <td class="py-2 px-4">{{ nota.estudiante ?? '—' }}</td>
@@ -48,12 +53,12 @@
             <td class="py-2 px-4 text-center">{{ nota.examen_final }}</td>
             <td class="py-2 px-4 text-center">{{ nota.video_test }}</td>
             <td class="py-2 px-4 text-center">{{ nota.evaluacion_parcial }}</td>
-            <td class="py-2 px-4 text-center font-semibold text-indigo-600">
+            <td class="py-2 px-4 text-center font-semibold text-yellow-300">
               {{ nota.promedio_final }}
             </td>
             <td
               class="py-2 px-4 text-center font-semibold"
-              :class="nota.estado.includes('APROBADO') ? 'text-green-600' : 'text-red-600'"
+              :class="nota.estado.includes('APROBADO') ? 'text-green-400' : 'text-red-400'"
             >
               {{ nota.estado }}
             </td>
@@ -62,14 +67,15 @@
       </table>
     </div>
 
-    <div v-else class="text-center py-6 text-gray-500">
-      No se encontraron notas simuladas.
+    <div v-else class="text-center py-6 text-white/70 text-lg">
+      No se encontraron notas simuladas 😔
     </div>
 
-    <div class="mt-6 text-center">
+    <div class="mt-8">
       <Link
         href="/notas/simulacion"
-        class="bg-indigo-600 text-white py-2 px-4 rounded-lg shadow hover:bg-indigo-700 transition"
+        class="bg-gradient-to-r from-yellow-500 to-orange-400 hover:from-orange-500 hover:to-yellow-500
+               text-white py-2 px-4 rounded-lg shadow hover:shadow-yellow-400/40 transition"
       >
         Ir a Simulación
       </Link>
@@ -89,8 +95,9 @@ defineProps({
 </script>
 
 <style scoped>
-table {
-  border-collapse: collapse;
-  width: 100%;
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 </style>

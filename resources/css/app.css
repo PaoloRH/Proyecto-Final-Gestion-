@@ -2,8 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* === Fondo global animado para todo el proyecto === */
-
+/* === Variables de color global === */
 :root {
   --primary: #003366;   /* Azul SENATI institucional */
   --secondary: #2563eb; /* Azul moderno brillante */
@@ -11,15 +10,17 @@
   --accent: #1e40af;    /* Azul oscuro */
 }
 
+/* === Reset y estilos base === */
 html, body {
   height: 100%;
   width: 100%;
   margin: 0;
   padding: 0;
   font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden; /* Evita scroll horizontal */
 }
 
-/* Fondo animado global */
+/* === Fondo animado global === */
 body {
   background: linear-gradient(-45deg, var(--primary), var(--secondary), var(--tertiary), var(--accent));
   background-size: 400% 400%;
@@ -28,14 +29,33 @@ body {
   color: white;
 }
 
-/* Animación del fondo */
+/* === Animaciones === */
 @keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
-/* Suavizado global */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* === Contenedor flexible global === */
+.container {
+  min-width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === Suavizado global === */
 * {
   transition: all 0.25s ease;
 }
